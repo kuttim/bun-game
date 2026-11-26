@@ -34,7 +34,7 @@ const line = (n = WIDTH) => style.gray("─".repeat(n));
 
 function banner() {
   const title = "G U E S S   T H E   N U M B E R";
-  const subtitle = `pick ${MIN}–${MAX} · fewer misses = better score`;
+  const subtitle = "fewer misses = better score";
   const pad = (s: string) => s + " ".repeat(Math.max(0, WIDTH - 4 - s.length));
   console.log();
   console.log(style.cyan("╭" + "─".repeat(WIDTH - 2) + "╮"));
@@ -169,8 +169,21 @@ async function main() {
     console.log(style.bold(`Welcome, ${name}!`));
   }
 
-  const secret = Math.floor(Math.random() * (MAX - MIN + 1)) + MIN;
-  console.log(style.dim(`I've picked a number between ${MIN} and ${MAX}. Type 'quit' to exit.`));
+  let max = MAX;
+  while (true) {
+    const maxInput = await ask(`Highest number (Enter for ${MAX}): `);
+    if (maxInput === null) return;
+    if (maxInput === "") break;
+    const value = Number(maxInput);
+    if (Number.isInteger(value) && value >= 2) {
+      max = value;
+      break;
+    }
+    console.log(style.dim("  enter a whole number, 2 or more"));
+  }
+
+  const secret = Math.floor(Math.random() * (max - MIN + 1)) + MIN;
+  console.log(style.dim(`I've picked a number between ${MIN} and ${max}. Type 'quit' to exit.`));
   console.log();
 
   let wrong = 0;
@@ -183,8 +196,8 @@ async function main() {
     if (input.toLowerCase() === "quit") break;
 
     const guess = Number(input);
-    if (input === "" || !Number.isInteger(guess) || guess < MIN || guess > MAX) {
-      console.log(style.dim(`  enter a whole number from ${MIN} to ${MAX}`));
+    if (input === "" || !Number.isInteger(guess) || guess < MIN || guess > max) {
+      console.log(style.dim(`  enter a whole number from ${MIN} to ${max}`));
       continue;
     }
 
