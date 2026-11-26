@@ -1,0 +1,10 @@
+{
+  "name": "bun-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Guess the number (1-10) game for Bun",
+  "type": "module",
+  "scripts": {
+    "start": "bun run index.ts"
+  }
+}
