@@ -40,6 +40,7 @@ The whole game lives in one file, `index.ts`. There are no dependencies beyond B
 
 ## Working in this repo
 
+- Before creating an issue, check for duplicates: search open and closed issues with `gh issue list --state all --search "<keywords>"`. If a matching issue exists, reuse it or comment on it instead of creating a new one.
 - Before making any change to this repository, create a GitHub issue for it (`gh issue create`) describing what will change and why. Every issue must include acceptance criteria: a checklist of concrete, verifiable conditions that define when the issue is done. Issue titles for features and other non-bug work must use the Connextra format: "As a <role>, I want <feature>, so that <benefit>". Bug reports are exempt and may use a plain descriptive title. Make the change only after the issue exists, and reference the issue number in the commit message or PR.
 - Report bugs as GitHub issues with the `bug` label (`gh issue create --label bug`). Use a short, descriptive title that names the wrong behavior, for example "Leaderboard shows wrong rank after quitting early". The issue body must contain:
   - **Steps to reproduce:** the exact commands and inputs, in order.
