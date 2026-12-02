@@ -49,6 +49,7 @@ The whole game lives in one file, `index.ts`. There are no dependencies beyond B
   - **Environment:** the output of `bun --version` and the OS.
 - This project does not use pull requests. Work on a feature branch (named after its issue, for example `feature/1-max-number`). When the maintainer confirms that the feature is ready, squash-merge the branch into `main`. Do not merge on your own, and do not merge before that confirmation.
 - After a squash-merge into `main`, close the feature's issue (`gh issue close <number>`) and delete the feature branch, both locally (`git branch -D <branch>`) and on `origin` if it exists there (`git push origin --delete <branch>`). The maintainer has approved these steps in advance, so do them without asking again.
+- The agent may push `main` to `origin`. Do not push `main` before the maintainer has approved the change that goes into it.
 - Acceptance criteria still apply to bugs. Write them as the observable fix, for example "Running the steps above shows rank #2 for the current player."
 - Do not hand-edit `leaderboard.json` to test unless asked. Running the game changes it. If you do run the game during testing, check `git diff leaderboard.json` and restore it when the change was not intended.
 - Keep changes small and focused. Avoid adding frameworks, config files, or abstraction layers that the task does not need.
